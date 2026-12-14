@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class StudentPackage extends Model
 {
@@ -46,5 +47,15 @@ class StudentPackage extends Model
     public function hourPackage(): BelongsTo
     {
         return $this->belongsTo(HourPackage::class);
+    }
+
+    public function practiceSchedules(): HasMany
+    {
+        return $this->hasMany(PracticeSchedule::class);
+    }
+
+    public function simulationExams(): HasMany
+    {
+        return $this->hasMany(SimulationExam::class);
     }
 }

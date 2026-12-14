@@ -20,9 +20,11 @@ class SimulationExam extends Model
 
     protected $fillable = [
         'student_id',
+        'student_package_id',
         'instructor_id',
         'training_vehicle_id',
         'exam_at',
+        'duration_hours',
         'score',
         'status',
         'evaluator_notes',
@@ -33,12 +35,18 @@ class SimulationExam extends Model
         return [
             'exam_at' => 'datetime',
             'score' => 'decimal:2',
+            'duration_hours' => 'decimal:2',
         ];
     }
 
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);
+    }
+
+    public function studentPackage(): BelongsTo
+    {
+        return $this->belongsTo(StudentPackage::class);
     }
 
     public function instructor(): BelongsTo

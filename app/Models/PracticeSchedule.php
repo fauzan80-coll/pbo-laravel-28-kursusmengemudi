@@ -18,6 +18,7 @@ class PracticeSchedule extends Model
 
     protected $fillable = [
         'student_id',
+        'student_package_id',
         'instructor_id',
         'training_vehicle_id',
         'schedule_date',
@@ -39,6 +40,11 @@ class PracticeSchedule extends Model
     public function student(): BelongsTo
     {
         return $this->belongsTo(Student::class);
+    }
+
+    public function studentPackage(): BelongsTo
+    {
+        return $this->belongsTo(StudentPackage::class);
     }
 
     public function instructor(): BelongsTo

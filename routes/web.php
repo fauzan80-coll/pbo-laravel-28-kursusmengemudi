@@ -1,7 +1,36 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HourPackageController;
+use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\PracticeScheduleController;
+use App\Http\Controllers\SimulationExamController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TrainingVehicleController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', DashboardController::class)->name('dashboard');
+
+Route::resource('students', StudentController::class);
+Route::post('/students/{student}/packages', [StudentController::class, 'purchasePackage'])
+    ->name('students.packages.store');
+
+Route::resource('instructors', InstructorController::class)->except('show');
+Route::resource('training-vehicles', TrainingVehicleController::class)->except('show');
+Route::resource('hour-packages', HourPackageController::class)->except('show');
+
+Route::resource('practice-schedules', PracticeScheduleController::class)
+    ->only(['index', 'create', 'store']);
+Route::patch('/practice-schedules/{practice_schedule}/complete', [PracticeScheduleController::class, 'complete'])
+    ->name('practice-schedules.complete');
+Route::patch('/practice-schedules/{practice_schedule}/cancel', [PracticeScheduleController::class, 'cancel'])
+    ->name('practice-schedules.cancel');
+
+Route::resource('simulation-exams', SimulationExamController::class)
+    ->only(['index', 'create', 'store']);
+Route::get('/simulation-exams/{simulation_exam}/result/edit', [SimulationExamController::class, 'editResult'])
+    ->name('simulation-exams.result.edit');
+Route::patch('/simulation-exams/{simulation_exam}/result', [SimulationExamController::class, 'result'])
+    ->name('simulation-exams.result');
+Route::patch('/simulation-exams/{simulation_exam}/cancel', [SimulationExamController::class, 'cancel'])
+    ->name('simulation-exams.cancel');
