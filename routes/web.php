@@ -7,8 +7,21 @@ use App\Http\Controllers\PracticeScheduleController;
 use App\Http\Controllers\SimulationExamController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TrainingVehicleController;
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\MemberDashboardController;
 use Illuminate\Support\Facades\Route;
 
+Route::redirect('/login', '/login/admin')->name('login');
+Route::get('/login/admin', [LoginController::class, 'admin'])->name('login.admin');
+Route::get('/login/member', [LoginController::class, 'member'])->name('login.member');
+Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
+Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
+
+Route::middleware(['auth', 'role:member'])->group(function () {
+    Route::get('/member', MemberDashboardController::class)->name('member.dashboard');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
 Route::get('/', DashboardController::class)->name('dashboard');
 
 Route::resource('students', StudentController::class);
@@ -34,3 +47,4 @@ Route::patch('/simulation-exams/{simulation_exam}/result', [SimulationExamContro
     ->name('simulation-exams.result');
 Route::patch('/simulation-exams/{simulation_exam}/cancel', [SimulationExamController::class, 'cancel'])
     ->name('simulation-exams.cancel');
+});

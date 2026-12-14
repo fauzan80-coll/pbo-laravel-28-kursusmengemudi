@@ -9,11 +9,25 @@ use App\Models\TrainingVehicle;
 use Carbon\Carbon;
 use Database\Seeders\DrivingSchoolSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class DrivingSchoolPagesTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::query()->create([
+            'name' => 'Administrator',
+            'email' => 'admin@example.test',
+            'password' => Hash::make('admin123'),
+            'role' => 'admin',
+        ]));
+    }
 
     public function test_dashboard_and_primary_management_pages_render(): void
     {

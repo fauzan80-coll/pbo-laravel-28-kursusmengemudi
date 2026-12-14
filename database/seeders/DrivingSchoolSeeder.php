@@ -11,11 +11,31 @@ use App\Models\StudentPackage;
 use App\Models\TrainingVehicle;
 use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class DrivingSchoolSeeder extends Seeder
 {
     public function run(): void
     {
+        User::query()->updateOrCreate(
+            ['email' => 'admin@drivemaster.test'],
+            [
+                'name' => 'Administrator',
+                'password' => Hash::make('admin123'),
+                'role' => 'admin',
+            ]
+        );
+
+        User::query()->updateOrCreate(
+            ['email' => 'nadia.putri@example.test'],
+            [
+                'name' => 'Nadia Putri',
+                'password' => Hash::make('member123'),
+                'role' => 'member',
+            ]
+        );
+
         $students = collect([
             [
                 'name' => 'Nadia Putri',

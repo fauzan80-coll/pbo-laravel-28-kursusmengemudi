@@ -43,7 +43,10 @@
         <div class="sidebar-note">
             <span class="admin-avatar">A</span>
             <span><strong>Administrator</strong><small><i class="status-dot"></i> Sistem aktif</small></span>
-            <span class="profile-menu">⋮</span>
+            <form method="POST" action="{{ route('logout') }}" class="profile-menu">
+                @csrf
+                <button type="submit" aria-label="Keluar" title="Keluar">↪</button>
+            </form>
         </div>
     </aside>
 
