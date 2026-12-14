@@ -16,9 +16,9 @@
                 <span><strong>DRIVE<span>MASTER</span></strong><small>Driving School</small></span>
             </a>
             <div class="auth-brand-copy">
-                <span class="auth-kicker">DIGITAL LEARNING PORTAL</span>
-                <h1>Belajar mengemudi<br>dengan lebih percaya diri.</h1>
-                <p>Kelola jadwal praktik, pantau perkembangan, dan ikuti ujian simulasi dalam satu portal.</p>
+                <span class="auth-kicker">DRIVING SCHOOL</span>
+                <h1>Belajar mengemudi<br>lebih percaya diri.</h1>
+                <p>Jadwal dan progres kursus, dalam satu portal.</p>
             </div>
             <div class="auth-road" aria-hidden="true">
                 <span></span><span></span><span></span>
