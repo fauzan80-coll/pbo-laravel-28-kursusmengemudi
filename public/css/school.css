@@ -75,6 +75,14 @@ button, .button { cursor: pointer; }
 .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 650; }
 .metric-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--teal-soft); color: var(--teal); font-size: 16px; }
 .metric-value { margin-top: 13px; font-size: 25px; line-height: 1; font-weight: 750; letter-spacing: -.04em; }
+.metric-card-students .metric-value { color: #3978c5; }
+.metric-card-students .metric-icon { color: #3978c5; background: #eaf2fc; }
+.metric-card-instructors .metric-value { color: #8a58b5; }
+.metric-card-instructors .metric-icon { color: #8a58b5; background: #f3edfa; }
+.metric-card-vehicles .metric-value { color: #c47b2c; }
+.metric-card-vehicles .metric-icon { color: #c47b2c; background: #fff3e4; }
+.metric-card-quota .metric-value { color: #238b83; }
+.metric-card-quota .metric-icon { color: #238b83; background: #e7f5f3; }
 .metric-foot { margin-top: 8px; color: #8b999f; font-size: 10px; }
 .dashboard-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr); gap: 17px; }
 .stack { display: grid; gap: 17px; align-content: start; }

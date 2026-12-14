@@ -17,22 +17,22 @@
     </div>
 
     <section class="metric-grid" aria-label="Metrik utama">
-        <article class="card metric-card">
+        <article class="card metric-card metric-card-students">
             <div class="metric-top"><span>Siswa aktif</span><span class="metric-icon">♙</span></div>
             <div class="metric-value">{{ number_format($metrics['students']) }}</div>
             <div class="metric-foot">Terdaftar dan mengikuti kursus</div>
         </article>
-        <article class="card metric-card">
+        <article class="card metric-card metric-card-instructors">
             <div class="metric-top"><span>Instruktur aktif</span><span class="metric-icon">♧</span></div>
             <div class="metric-value">{{ number_format($metrics['instructors']) }}</div>
             <div class="metric-foot">Siap mendampingi siswa</div>
         </article>
-        <article class="card metric-card">
+        <article class="card metric-card metric-card-vehicles">
             <div class="metric-top"><span>Kendaraan tersedia</span><span class="metric-icon">▰</span></div>
             <div class="metric-value">{{ number_format($metrics['vehicles']) }}</div>
             <div class="metric-foot">Unit dengan status siap digunakan</div>
         </article>
-        <article class="card metric-card">
+        <article class="card metric-card metric-card-quota">
             <div class="metric-top"><span>Sisa kuota siswa</span><span class="metric-icon">◷</span></div>
             <div class="metric-value">{{ number_format((float) $metrics['remaining_hours'], 1, ',', '.') }}<small style="font-size:12px;letter-spacing:0"> jam</small></div>
             <div class="metric-foot">Akumulasi kuota seluruh siswa</div>
