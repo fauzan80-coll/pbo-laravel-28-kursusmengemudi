@@ -29,7 +29,11 @@ Route::post('/students/{student}/packages', [StudentController::class, 'purchase
     ->name('students.packages.store');
 
 Route::resource('instructors', InstructorController::class)->except('show');
-Route::resource('training-vehicles', TrainingVehicleController::class)->except('show');
+Route::resource('training-vehicles', TrainingVehicleController::class);
+Route::post('/training-vehicles/{training_vehicle}/maintenances', [TrainingVehicleController::class, 'storeMaintenance'])
+    ->name('training-vehicles.maintenances.store');
+Route::patch('/training-vehicles/{training_vehicle}/maintenances/{maintenance}/complete', [TrainingVehicleController::class, 'completeMaintenance'])
+    ->name('training-vehicles.maintenances.complete');
 Route::resource('hour-packages', HourPackageController::class)->except('show');
 
 Route::resource('practice-schedules', PracticeScheduleController::class)

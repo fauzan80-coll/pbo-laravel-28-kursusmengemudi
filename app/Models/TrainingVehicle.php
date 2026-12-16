@@ -78,4 +78,9 @@ class TrainingVehicle extends Model
     {
         return $this->hasMany(SimulationExam::class);
     }
+
+    public function maintenances(): HasMany
+    {
+        return $this->hasMany(VehicleMaintenance::class);
+    }
 }

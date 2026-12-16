@@ -54,6 +54,7 @@ class DrivingSchoolPagesTest extends TestCase
             route('instructors.edit', $student->practiceSchedules()->first()->instructor_id),
             route('training-vehicles.index'),
             route('training-vehicles.create'),
+            route('training-vehicles.show', $vehicle),
             route('training-vehicles.edit', $vehicle),
             route('hour-packages.index'),
             route('hour-packages.create'),
@@ -80,6 +81,46 @@ class DrivingSchoolPagesTest extends TestCase
             ->assertSee(route('hour-packages.index'))
             ->assertSee(route('practice-schedules.index'))
             ->assertSee(route('simulation-exams.index'));
+    }
+
+    public function test_training_vehicles_can_be_searched_and_filtered(): void
+    {
+        $this->seed(DrivingSchoolSeeder::class);
+
+        $this->get(route('training-vehicles.index', [
+            'search' => 'D 1234',
+            'status' => 'available',
+            'transmission' => 'manual',
+        ]))
+            ->assertOk()
+            ->assertSee('Toyota Avanza')
+            ->assertSee('D 1234 ABC');
+    }
+
+    public function test_vehicle_maintenance_can_be_recorded_and_completed(): void
+    {
+        $this->seed(DrivingSchoolSeeder::class);
+        $vehicle = TrainingVehicle::query()->where('plate_number', 'D 1234 ABC')->firstOrFail();
+
+        $this->post(route('training-vehicles.maintenances.store', $vehicle), [
+            'maintenance_type' => 'Ganti oli',
+            'maintenance_date' => '2026-12-16',
+            'cost' => 500000,
+            'odometer' => 45000,
+            'notes' => 'Oli mesin dan filter',
+        ])
+            ->assertRedirect(route('training-vehicles.show', $vehicle))
+            ->assertSessionHas('success');
+
+        $maintenance = $vehicle->maintenances()->firstOrFail();
+        $this->assertSame(TrainingVehicle::STATUS_MAINTENANCE, $vehicle->fresh()->status);
+
+        $this->patch(route('training-vehicles.maintenances.complete', [$vehicle, $maintenance]))
+            ->assertRedirect(route('training-vehicles.show', $vehicle))
+            ->assertSessionHas('success');
+
+        $this->assertNotNull($maintenance->fresh()->completed_at);
+        $this->assertSame(TrainingVehicle::STATUS_AVAILABLE, $vehicle->fresh()->status);
     }
 
     public function test_students_can_purchase_a_package_and_practice_form_reports_conflicts(): void
