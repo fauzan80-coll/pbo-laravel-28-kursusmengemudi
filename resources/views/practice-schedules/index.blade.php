@@ -5,18 +5,18 @@
 
 @section('content')
     <div class="page-heading">
-        <div><h2>Jadwal praktik</h2><p>Atur sesi belajar dan pastikan kuota siswa serta sumber daya tersedia.</p></div>
+        <div><h2>Jadwal praktik</h2><p>Kelola jadwal dari admin maupun booking anggota dan pantau kuotanya.</p></div>
         <a class="button" href="{{ route('practice-schedules.create') }}">+ Buat jadwal</a>
     </div>
     <section class="card">
         <div class="card-header"><div><h3>Semua sesi praktik</h3><p>{{ $schedules->total() }} jadwal</p></div></div>
         <div class="table-wrap">
             <table class="data-table">
-                <thead><tr><th>Siswa</th><th>Tanggal & waktu</th><th>Instruktur</th><th>Kendaraan</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead>
+                <thead><tr><th>Siswa / pemesan</th><th>Tanggal & waktu</th><th>Instruktur</th><th>Kendaraan</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr></thead>
                 <tbody>
                 @forelse ($schedules as $schedule)
                     <tr>
-                        <td class="cell-primary">{{ $schedule->student->name }}</td>
+                        <td class="cell-primary">{{ $schedule->student->name }}<span class="cell-secondary">{{ $schedule->student->email }}</span></td>
                         <td>{{ $schedule->schedule_date->format('d M Y') }}<span class="cell-secondary">{{ substr($schedule->start_time, 0, 5) }}–{{ substr($schedule->end_time, 0, 5) }}</span></td>
                         <td>{{ $schedule->instructor?->name ?? 'Belum ditentukan' }}</td>
                         <td>{{ $schedule->trainingVehicle?->unit_name ?? 'Belum ditentukan' }}</td>

@@ -9,6 +9,7 @@ use App\Http\Controllers\StudentController;
 use App\Http\Controllers\TrainingVehicleController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\MemberRegistrationController;
+use App\Http\Controllers\MemberPracticeBookingController;
 use App\Http\Controllers\MemberDashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +24,10 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 
 Route::middleware(['auth', 'role:member'])->group(function () {
     Route::get('/member', MemberDashboardController::class)->name('member.dashboard');
+    Route::get('/member/bookings/create', [MemberPracticeBookingController::class, 'create'])
+        ->name('member.bookings.create');
+    Route::post('/member/bookings', [MemberPracticeBookingController::class, 'store'])
+        ->name('member.bookings.store');
 });
 
 Route::middleware(['auth', 'role:admin'])->group(function () {

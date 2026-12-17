@@ -31,7 +31,20 @@
                 <h1>Halo, {{ $student->name ?? auth()->user()->name }} 👋</h1>
                 <p>Ringkasan aktivitas kursus mengemudi Anda.</p>
             </div>
+            <a class="button" href="{{ route('member.bookings.create') }}">+ Booking latihan</a>
         </div>
+
+        @if (session('success'))
+            <div class="alert alert-success" role="status">
+                <span class="alert-symbol">✓</span><span>{{ session('success') }}</span>
+            </div>
+        @endif
+        @if ($errors->any())
+            <div class="alert alert-error" role="alert">
+                <span class="alert-symbol">!</span>
+                <div><strong>Periksa kembali data booking.</strong><ul>@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
+            </div>
+        @endif
 
         <section class="metric-grid member-metrics">
             <article class="card metric-card">
