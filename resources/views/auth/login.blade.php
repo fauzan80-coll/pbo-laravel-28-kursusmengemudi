@@ -66,6 +66,10 @@
                         <span>→</span>
                     </button>
                 </form>
+
+                @if ($role === 'member')
+                    <p class="auth-register-link">Belum punya akun? <a href="{{ route('register.member') }}">Daftar sebagai anggota</a></p>
+                @endif
             </div>
         </section>
     </main>
