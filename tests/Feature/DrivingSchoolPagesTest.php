@@ -91,7 +91,8 @@ class DrivingSchoolPagesTest extends TestCase
         $this->get(route('business-profile'))
             ->assertOk()
             ->assertSee('DRIVE MASTER')
-            ->assertSee('Pringsewu, Kabupaten Pringsewu, Lampung, Indonesia')
+            ->assertSee('Gang Pisang, Pringsewu, Kabupaten Pringsewu, Lampung, Indonesia')
+            ->assertSee('google.com/maps?q=Gang%20Pisang%2C%20Pringsewu%2C%20Lampung')
             ->assertSee(route('login.member'));
     }
 

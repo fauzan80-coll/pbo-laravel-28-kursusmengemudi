@@ -17,11 +17,21 @@
     </header>
 
     <main class="business-main">
-        <section class="business-hero">
-            <span class="welcome-label">PROFIL USAHA</span>
-            <h1>Belajar mengemudi dengan lebih percaya diri.</h1>
-            <p>DRIVE MASTER menyediakan layanan kursus mengemudi dengan pengelolaan jadwal praktik, instruktur, dan kendaraan latihan.</p>
-            <a class="button" href="{{ route('login.member') }}">Masuk ke Portal Anggota <span aria-hidden="true">→</span></a>
+        <section class="business-map-section" aria-labelledby="business-map-title">
+            <div class="business-map-heading">
+                <span class="welcome-label">LOKASI USAHA</span>
+                <h1 id="business-map-title">Gang Pisang, Pringsewu</h1>
+                <p>Lihat lokasi DRIVE MASTER di Google Maps.</p>
+            </div>
+            <div class="business-map-frame">
+                <iframe
+                    src="https://www.google.com/maps?q=Gang%20Pisang%2C%20Pringsewu%2C%20Lampung&output=embed"
+                    title="Peta Gang Pisang, Pringsewu di Google Maps"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
         </section>
 
         <section class="business-details" aria-label="Informasi usaha">
@@ -29,7 +39,7 @@
                 <span class="business-info-icon" aria-hidden="true">⌂</span>
                 <div>
                     <h2>Alamat</h2>
-                    <p>Pringsewu, Kabupaten Pringsewu, Lampung, Indonesia</p>
+                    <p>Gang Pisang, Pringsewu, Kabupaten Pringsewu, Lampung, Indonesia</p>
                 </div>
             </article>
             <article class="card business-info-card">
