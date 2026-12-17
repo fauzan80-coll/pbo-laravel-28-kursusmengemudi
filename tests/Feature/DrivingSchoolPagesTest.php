@@ -83,7 +83,24 @@ class DrivingSchoolPagesTest extends TestCase
             ->assertSee(route('simulation-exams.index'))
             ->assertSee(route('business-profile'))
             ->assertSee('Akses cepat')
+            ->assertSee('data-theme-toggle', false)
             ->assertDontSee('Jadwal praktik mendatang');
+    }
+
+    public function test_member_dashboard_has_dark_mode_toggle(): void
+    {
+        $member = User::query()->create([
+            'name' => 'Member',
+            'email' => 'member@example.test',
+            'password' => Hash::make('member123'),
+            'role' => 'member',
+        ]);
+        $this->actingAs($member);
+
+        $this->get(route('member.dashboard'))
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee('theme.js');
     }
 
     public function test_business_profile_is_public_and_shows_pringsewu_address(): void

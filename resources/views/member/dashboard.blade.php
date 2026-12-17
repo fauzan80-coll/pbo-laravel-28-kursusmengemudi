@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Portal Anggota · DRIVEMASTER</title>
     <link rel="stylesheet" href="{{ asset('css/school.css') }}">
+    <script src="{{ asset('theme.js') }}"></script>
 </head>
 <body class="member-page">
     <header class="member-header">
@@ -12,10 +13,15 @@
             <span class="brand-mark">DM</span>
             <span><strong>DRIVE<span>MASTER</span></strong><small>Portal anggota</small></span>
         </a>
-        <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button type="submit" class="button secondary">Keluar</button>
-        </form>
+        <div class="member-header-actions">
+            <button class="button secondary theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+                <span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Mode gelap</span>
+            </button>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="button secondary">Keluar</button>
+            </form>
+        </div>
     </header>
 
     <main class="member-main">

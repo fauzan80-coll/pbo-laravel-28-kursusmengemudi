@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') · Kursus Mengemudi</title>
     <link rel="stylesheet" href="{{ asset('css/school.css') }}">
+    <script src="{{ asset('theme.js') }}"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -72,7 +73,12 @@
                 <span class="eyebrow">@yield('eyebrow', 'SEKOLAH MENGEMUDI')</span>
                 <h1>@yield('title', 'Dashboard')</h1>
             </div>
-            <div class="topbar-date">{{ now()->translatedFormat('l, d F Y') }}</div>
+            <div class="topbar-tools">
+                <button class="button secondary theme-toggle" type="button" data-theme-toggle aria-label="Aktifkan mode gelap" aria-pressed="false">
+                    <span data-theme-icon aria-hidden="true">☾</span><span data-theme-label>Mode gelap</span>
+                </button>
+                <div class="topbar-date">{{ now()->translatedFormat('l, d F Y') }}</div>
+            </div>
         </header>
 
         <main class="page-content">
