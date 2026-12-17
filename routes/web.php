@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/login', '/login/admin')->name('login');
 Route::get('/login/admin', [LoginController::class, 'admin'])->name('login.admin');
 Route::get('/login/member', [LoginController::class, 'member'])->name('login.member');
+Route::view('/profil-usaha', 'business-profile')->name('business-profile');
 Route::post('/login', [LoginController::class, 'authenticate'])->name('login.authenticate');
 Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->name('logout');
 

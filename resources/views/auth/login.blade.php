@@ -19,6 +19,7 @@
                 <span class="auth-kicker">DRIVING SCHOOL</span>
                 <h1>Belajar mengemudi<br>lebih percaya diri.</h1>
                 <p>Jadwal dan progres kursus, dalam satu portal.</p>
+                <a class="auth-profile-link" href="{{ route('business-profile') }}">Lihat profil usaha <span aria-hidden="true">→</span></a>
             </div>
             <div class="auth-road" aria-hidden="true">
                 <span></span><span></span><span></span>

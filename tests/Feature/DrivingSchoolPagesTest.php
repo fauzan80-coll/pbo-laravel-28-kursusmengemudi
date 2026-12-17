@@ -80,7 +80,19 @@ class DrivingSchoolPagesTest extends TestCase
             ->assertSee(route('training-vehicles.index'))
             ->assertSee(route('hour-packages.index'))
             ->assertSee(route('practice-schedules.index'))
-            ->assertSee(route('simulation-exams.index'));
+            ->assertSee(route('simulation-exams.index'))
+            ->assertSee(route('business-profile'));
+    }
+
+    public function test_business_profile_is_public_and_shows_pringsewu_address(): void
+    {
+        $this->post(route('logout'));
+
+        $this->get(route('business-profile'))
+            ->assertOk()
+            ->assertSee('DRIVE MASTER')
+            ->assertSee('Pringsewu, Kabupaten Pringsewu, Lampung, Indonesia')
+            ->assertSee(route('login.member'));
     }
 
     public function test_training_vehicles_can_be_searched_and_filtered(): void

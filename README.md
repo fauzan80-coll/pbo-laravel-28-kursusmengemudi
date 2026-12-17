@@ -4,6 +4,7 @@
 
 ## Fitur utama
 
+- Profil usaha DRIVE MASTER yang dapat diakses publik, termasuk alamat di Pringsewu, Lampung.
 - Dashboard dengan ringkasan siswa, instruktur, unit kendaraan, kuota, serta jadwal praktik dan ujian terkini.
 - Pengelolaan data siswa, instruktur, kendaraan latihan, dan paket jam.
 - Aktivasi paket jam untuk siswa, masa berlaku paket, pelacakan jam terpakai dan sisa kuota.

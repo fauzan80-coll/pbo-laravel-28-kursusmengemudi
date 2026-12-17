@@ -39,6 +39,9 @@
             <a href="{{ route('simulation-exams.index') }}" @class(['nav-link', 'active' => request()->routeIs('simulation-exams.*')])>
                 <span class="nav-icon">✓</span><span>Ujian Simulasi</span>
             </a>
+            <a href="{{ route('business-profile') }}" @class(['nav-link', 'active' => request()->routeIs('business-profile')])>
+                <span class="nav-icon">⌂</span><span>Profil Usaha</span>
+            </a>
         </nav>
         <div class="sidebar-note">
             <span class="admin-avatar">A</span>
@@ -62,6 +65,7 @@
                     <a href="{{ route('hour-packages.index') }}">Paket jam</a>
                     <a href="{{ route('practice-schedules.index') }}">Jadwal praktik</a>
                     <a href="{{ route('simulation-exams.index') }}">Ujian simulasi</a>
+                    <a href="{{ route('business-profile') }}">Profil Usaha</a>
                 </nav>
             </details>
             <div class="topbar-title">
