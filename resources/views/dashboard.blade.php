@@ -39,61 +39,36 @@
         </article>
     </section>
 
-    <div class="dashboard-grid">
+    <div class="dashboard-grid dashboard-overview-grid">
         <section class="card">
             <div class="card-header">
-                <div><h3>Jadwal praktik mendatang</h3><p>Sesi yang membutuhkan perhatian berikutnya</p></div>
-                <a class="button secondary small" href="{{ route('practice-schedules.index') }}">Semua jadwal</a>
+                <div><h3>Ujian terbaru</h3><p>Jadwal dan hasil simulasi terkini</p></div>
+                <a class="button secondary small" href="{{ route('simulation-exams.index') }}">Lihat</a>
             </div>
             <div class="card-body">
-                @forelse ($upcomingSchedules as $schedule)
+                @forelse ($recentExams as $exam)
                     <div class="list-row">
                         <div class="list-main">
-                            <strong>{{ $schedule->student->name }}</strong>
-                            <small>{{ $schedule->instructor->name }} · {{ $schedule->trainingVehicle->unit_name }}</small>
+                            <strong>{{ $exam->student->name }}</strong>
+                            <small>{{ $exam->trainingVehicle->unit_name }} · {{ $exam->instructor->name }} · {{ ['scheduled' => 'Terjadwal', 'passed' => 'Lulus', 'failed' => 'Belum lulus', 'cancelled' => 'Dibatalkan'][$exam->status] ?? $exam->status }}</small>
                         </div>
                         <div class="list-time">
-                            {{ $schedule->start_time }}–{{ $schedule->end_time }}
-                            <small>{{ $schedule->schedule_date->translatedFormat('d M Y') }}</small>
+                            {{ $exam->score !== null ? number_format((float) $exam->score, 0) : $exam->exam_at->format('H:i') }}
+                            <small>{{ $exam->exam_at->translatedFormat('d M Y') }}</small>
                         </div>
                     </div>
                 @empty
-                    <div class="empty-state"><strong>Belum ada jadwal praktik</strong><p>Jadwal yang akan datang akan muncul di sini.</p></div>
+                    <div class="empty-state"><strong>Belum ada ujian simulasi</strong><p>Jadwal dan hasil ujian terbaru tampil di sini.</p></div>
                 @endforelse
             </div>
         </section>
 
-        <div class="stack">
-            <section class="card">
-                <div class="card-header">
-                    <div><h3>Ujian terbaru</h3><p>Jadwal dan hasil simulasi terkini</p></div>
-                    <a class="button secondary small" href="{{ route('simulation-exams.index') }}">Lihat</a>
-                </div>
-                <div class="card-body">
-                    @forelse ($recentExams as $exam)
-                        <div class="list-row">
-                            <div class="list-main">
-                                <strong>{{ $exam->student->name }}</strong>
-                                <small>{{ $exam->trainingVehicle->unit_name }} · {{ $exam->instructor->name }} · {{ ['scheduled' => 'Terjadwal', 'passed' => 'Lulus', 'failed' => 'Belum lulus', 'cancelled' => 'Dibatalkan'][$exam->status] ?? $exam->status }}</small>
-                            </div>
-                            <div class="list-time">
-                                {{ $exam->score !== null ? number_format((float) $exam->score, 0) : $exam->exam_at->format('H:i') }}
-                                <small>{{ $exam->exam_at->translatedFormat('d M Y') }}</small>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="empty-state"><strong>Belum ada ujian simulasi</strong><p>Jadwal dan hasil ujian terbaru tampil di sini.</p></div>
-                    @endforelse
-                </div>
-            </section>
-
-            <section class="card">
-                <div class="card-header"><div><h3>Akses cepat</h3><p>Kelola operasional kursus</p></div></div>
-                <div class="card-body actions">
-                    <a class="button secondary" href="{{ route('hour-packages.index') }}">Kelola paket jam</a>
-                    <a class="button secondary" href="{{ route('training-vehicles.index') }}">Kelola kendaraan</a>
-                </div>
-            </section>
-        </div>
+        <section class="card dashboard-quick-access">
+            <div class="card-header"><div><h3>Akses cepat</h3><p>Kelola operasional kursus</p></div></div>
+            <div class="card-body actions">
+                <a class="button secondary" href="{{ route('hour-packages.index') }}">Kelola paket jam</a>
+                <a class="button secondary" href="{{ route('training-vehicles.index') }}">Kelola kendaraan</a>
+            </div>
+        </section>
     </div>
 @endsection

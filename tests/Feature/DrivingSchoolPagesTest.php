@@ -81,7 +81,9 @@ class DrivingSchoolPagesTest extends TestCase
             ->assertSee(route('hour-packages.index'))
             ->assertSee(route('practice-schedules.index'))
             ->assertSee(route('simulation-exams.index'))
-            ->assertSee(route('business-profile'));
+            ->assertSee(route('business-profile'))
+            ->assertSee('Akses cepat')
+            ->assertDontSee('Jadwal praktik mendatang');
     }
 
     public function test_business_profile_is_public_and_shows_pringsewu_address(): void
