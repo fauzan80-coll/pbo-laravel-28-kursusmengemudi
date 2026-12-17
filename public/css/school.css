@@ -445,7 +445,8 @@ body {
 .auth-brand-panel {
     background:
         radial-gradient(circle at 15% 78%, rgba(112, 205, 210, .11), transparent 260px),
-        linear-gradient(145deg, #1a4a60 0%, #12384c 62%, #102f42 100%);
+        linear-gradient(145deg, rgba(26, 74, 96, .72) 0%, rgba(18, 56, 76, .78) 62%, rgba(16, 47, 66, .82) 100%),
+        url("../images/login-background.jpg") center / cover no-repeat;
 }
 .auth-brand strong span { color: #70ced3; }
 .auth-kicker { color: #70ced3; }
